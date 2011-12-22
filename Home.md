@@ -6,3 +6,7 @@ Welcome to the stunserver wiki!
 
 [RFC 5389](http://www.ietf.org/rfc/rfc5389.txt)
 
+[RFC 5769](http://www.ietf.org/rfc/rfc5769.txt)
+
+[RFC 5780](http://www.ietf.org/rfc/rfc5780.txt)
+
