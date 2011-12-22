@@ -1,3 +1,3 @@
 Welcome to the stunserver wiki!
 
-[openissues](open issues)
+[open issues](openissues)
