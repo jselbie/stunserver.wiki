@@ -9,3 +9,6 @@ If the client request is detected by the server as "legacy rfc 3489" (i.e. magic
 Seems like a similar handling could be done for legacy "response-address" and the newer "response-port". We could attempt to honor "response-address", by mapping it to an equivalent "response-port" (but ignore the IP address part of the request)
 
 Got a very ambiguous report from a user that he couldn't get his "sip device" (frizbox) to "log in and register" with the stunserver code base.  But when he switched to Vovida, it works. I am deeply confused because he has been very limited in providing details. I suspect he's confusing "sip server" and "stun server". But that doesn't explain why he thinks it works with Vovida's code base. This would be a good opportunity to review how closely our responses mirror Vovida for legacy requests.  It would not surprise me if there is stun client code in the wild that expects attributes in a certain order and/or is hardcoded to expect a response formatted in a certain way.  Or perhaps there is an auth issue?  Consider contacting fritzbox after the holidays.
+
+Now that ITransport thing has been removed, does it make sense for CStunServer to be a refcounted object with a mandatory factory?  (Perhaps so...)
+
