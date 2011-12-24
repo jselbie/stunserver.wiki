@@ -49,5 +49,8 @@ My intuition tells me this is a better order with an additional test
     Test 4 - Binding request to PA
         Could be used to further validate which of the dependent mapping schemess are in effect
 
+I have an email out to the Behave alias about this. I didn't get any responses.  Possibly because I botched the subject line and/or because of the holidays.  Either way, I'll follow up with them and the RFC authors after the holidays.
+
+
 ----------------------------
 
