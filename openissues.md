@@ -16,6 +16,11 @@ Got a very ambiguous report from a user that he couldn't get his "sip device" (f
 
 Now that ITransport thing has been removed, does it make sense for CStunServer to be a refcounted object with a mandatory factory?  (Perhaps so...)
 
+RFC 3489 defines all attributes as multiples of 4-bytes. For attributes such as "error-code" that can contain a variable length text string, it explicitly states padding in the attribute string (with spaces) and the attribute length header is always a multiple of 4. But RFC 5389 suggests that attributes not on byte-boundaries are padded, but the attribute header is not adjusted.  This creates a compatibility problem with responses such as "error-code".  stunserver is sending back back padding without adjusting the attribute length header. This is compliant with 5389, but not compliant with 3489.  Fix this such that error-code and attributes with strings send back padded values and length header is always multiple of 4. Ughh....
+
+
+
+
 RFC 5780 has a bug?
 ----------------------------
 
