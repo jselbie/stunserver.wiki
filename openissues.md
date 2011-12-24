@@ -4,6 +4,8 @@ Add compile-time assert commonincludes.h if BOOST_ASSERT is not defined.  (Evide
 
 Either ship xxd source code or convert the resource compile step to be a perl script.  (Who does't have perl installed?)
 
+We never added "unknown attribute" detection, even though we wrote code to handle sending the response back.  Not a terrible bug, but something to think about fixing.
+
 If the client request is detected by the server as "legacy rfc 3489" (i.e. magic cookie is not present), we send back the legacy CHANGED-ADDRESS (0x0005) attribute instead of OTHER-ADDRESS (0x802c).  But why do we not do the equivalent for SOURCE-ADDRESS (0x0004) and RESPONSE-ORIGIN (0x802b)?  Consider adding this for better legacy interop.
 
 For legacy requests, we need to always send back XOR-MAPPED-ADDRESS in addition to plan MAPPED-ADDRESS, even for legacy requests (consistent with Vovida).
