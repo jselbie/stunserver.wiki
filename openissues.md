@@ -18,7 +18,9 @@ Now that ITransport thing has been removed, does it make sense for CStunServer t
 
 RFC 3489 defines all attributes as multiples of 4-bytes. For attributes such as "error-code" that can contain a variable length text string, it explicitly states padding in the attribute string (with spaces) and the attribute length header is always a multiple of 4. But RFC 5389 suggests that attributes not on byte-boundaries are padded, but the attribute header is not adjusted.  This creates a compatibility problem with responses such as "error-code".  stunserver is sending back back padding without adjusting the attribute length header. This is compliant with 5389, but not compliant with 3489.  Fix this such that error-code and attributes with strings send back padded values and length header is always multiple of 4. Ughh....
 
+... this means CStunMessageBuilder::AddAttribute and AddStringAttribute are going to have to be legacy aware.  How do we fix this for "nonce", "username, and "realm" attributes?  We need to consult RFC 3489 for how to handle this.  Some auth types are specific to 5389 and might not matter.
 
+RFC 3489 says something about padding the message fed to the algorithm to be a multiple of 64 bytes. I don't recall coding anything for this.  Yet another issue to resolve between RFC 3489 and 5389. Might be ok to just say, "auth is not supported for legacy clients".
 
 
 RFC 5780 has a bug?
