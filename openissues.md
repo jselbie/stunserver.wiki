@@ -10,7 +10,7 @@ If the client request is detected by the server as "legacy rfc 3489" (i.e. magic
 
 For legacy requests, we need to always send back XOR-MAPPED-ADDRESS in addition to plan MAPPED-ADDRESS, even for legacy requests (consistent with Vovida).
 
-Optional-understanding attributes (0x80??) attributes should always follows after the required-understand attributes.
+Optional-understanding attributes (0x80??) attributes should always follows after the required-understand attributes.  ACTUALLY NO! Fingerprint and Message Integrity always come last. I think we got a solution to mirror Vovida behavior.
 
 Seems like a similar handling could be done for legacy "response-address" and the newer "response-port". We could attempt to honor "response-address", by mapping it to an equivalent "response-port" (but ignore the IP address part of the request)
 
