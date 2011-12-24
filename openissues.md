@@ -20,7 +20,9 @@ RFC 3489 defines all attributes as multiples of 4-bytes. For attributes such as 
 
 ... this means CStunMessageBuilder::AddAttribute and AddStringAttribute are going to have to be legacy aware.  How do we fix this for "nonce", "username, and "realm" attributes?  We need to consult RFC 3489 for how to handle this.  Some auth types are specific to 5389 and might not matter.
 
-RFC 3489 says something about padding the message fed to the algorithm to be a multiple of 64 bytes. I don't recall coding anything for this.  Yet another issue to resolve between RFC 3489 and 5389. Might be ok to just say, "auth is not supported for legacy clients".
+Other attributes that suffer from the four byte alignment inconsistency: UNKNOWN-ATTRIBUTES and RESPONSE-PORT.
+
+Message-integrity attribute. RFC 3489 says something about padding the message fed to the algorithm to be a multiple of 64 bytes. I don't recall coding anything for this. Probably because it wasn't defined for RFC 5389.  Yet another issue to resolve between RFC 3489 and 5389. Might be ok to just say, "auth is not supported for legacy clients".
 
 
 RFC 5780 has a bug?
