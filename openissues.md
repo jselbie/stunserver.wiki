@@ -43,14 +43,15 @@ My intuition tells me this is a better order with an additional test
     Test 3 - Binding request to AP (instead of AP)
        If the result is completely different from test 1 AND test 2 --> Address and port dependent mapping
        If the result is the same as test 2 --> Address dependent mapping
-       If the result is the same as test 1 --> Port dependent mapping
+       If the result is the same as test 1 --> Port dependent mapping (does this even exist?)
        Optional: Run test 4
  
     Test 4 - Binding request to PA
         Could be used to further validate which of the dependent mapping schemess are in effect
 
-I have an email out to the Behave alias about this. I didn't get any responses.  Possibly because I botched the subject line and/or because of the holidays.  Either way, I'll follow up with them and the RFC authors after the holidays.
+Perhaps the 4th test isn't warranted.  But once you confirm that the NAT does not have endpoint independent mapping, that essentially means that subsequent reflexive candidates obtained through STUN/TURN are unreliable at best for hole punching in P2P with a remote host (who's likely got a completely different IP and port).
 
+I have an email out to the Behave alias about this. I didn't get any responses.  Possibly because I botched the subject line and/or because of the holidays.  Either way, I'll follow up with them and the RFC authors after the holidays.
 
 ----------------------------
 
