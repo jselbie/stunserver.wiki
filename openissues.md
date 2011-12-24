@@ -12,6 +12,9 @@ Got a very ambiguous report from a user that he couldn't get his "sip device" (f
 
 Now that ITransport thing has been removed, does it make sense for CStunServer to be a refcounted object with a mandatory factory?  (Perhaps so...)
 
+RFC 5780 has a bug?
+----------------------------
+
 Something very odd about RFC 5780.  For evaluating NAT port mapping behavior it describes the 3 tests.
 
     Test 1 - Basic binding request to PP
@@ -25,8 +28,6 @@ Something very odd about RFC 5780.  For evaluating NAT port mapping behavior it 
 
 
 
-RFC 5780 has a bug?
-----------------------------
 I personally think they got test 2 and test 3 above mixed up. Either that, or they were very deliberate about this order for a reason. Seems like to really confirm true endpoint independent mapping, you'd want test 2 to hit the AA instead of AP. If the result is the same as test 1, then you definitely know that you have endpoint independent mapping instead of some possible type of "dependent mapping".
 
 My intuition tells me this is a better order with an additional test
