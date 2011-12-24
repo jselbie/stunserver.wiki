@@ -12,3 +12,41 @@ Got a very ambiguous report from a user that he couldn't get his "sip device" (f
 
 Now that ITransport thing has been removed, does it make sense for CStunServer to be a refcounted object with a mandatory factory?  (Perhaps so...)
 
+Something very odd about RFC 5780.  For evaluating NAT port mapping behavior it describes the 3 tests.
+
+    Test 1 - Basic binding request to PP
+       If not NAT, then "endpoint independent", otherwise run test 2
+
+    Test 2 - Binding request to AP
+       If result is the same as test 1, then "endpoint independent".  Otherwise, run test 3
+
+    Test 3 - Basic request to AA
+      If result is the same as test 2, then "address dependent mapping", otherwise, "address and port dependent mapping"
+
+
+
+RFC 5780 has a bug?
+----------------------------
+I personally think they got test 2 and test 3 above mixed up. Either that, or they were very deliberate about this order for a reason. Seems like to really confirm true endpoint independent mapping, you'd want test 2 to hit the AA instead of AP. If the result is the same as test 1, then you definitely know that you have endpoint independent mapping instead of some possible type of "dependent mapping".
+
+My intuition tells me this is a better order with an additional test
+
+    Test 1 - Basic binding request to PP
+       If not NAT, then "endpoint independent"
+       Otherwise run test 2
+
+    Test 2 - Binding request to AA (instead of AP)
+       If result is the same as test 1, then "endpoint independent".
+       Otherwise run test 3
+
+    Test 3 - Binding request to AP (instead of AP)
+       If the result is completely different from test 1 AND test 2 --> Address and port dependent mapping
+       If the result is the same as test 2 --> Address dependent mapping
+       If the result is the same as test 1 --> Port dependent mapping
+       Optional: Run test 4
+ 
+    Test 4 - Binding request to PA
+        Could be used to further validate which of the dependent mapping schemess are in effect
+
+----------------------------
+
