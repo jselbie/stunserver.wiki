@@ -12,7 +12,7 @@ For legacy requests, we need to always send back XOR-MAPPED-ADDRESS in addition 
 
 Optional-understanding attributes (0x80??) attributes should always follows after the required-understand attributes.  ACTUALLY NO! Fingerprint and Message Integrity always come last. I think we got a solution to mirror Vovida behavior.
 
-Seems like a similar handling could be done for legacy "response-address" and the newer "response-port". We could attempt to honor "response-address", by mapping it to an equivalent "response-port" (but ignore the IP address part of the request)
+Seems like a similar handling could be done for legacy "response-address" and the newer "response-port". We could attempt to honor "response-address", by mapping it to anH equivalent "response-port" (but ignore the IP address part of the request)
 
 Got a very ambiguous report from a user that he couldn't get his "sip device" (frizbox) to "log in and register" with the stunserver code base.  But when he switched to Vovida, it works. I am deeply confused because he has been very limited in providing details. I suspect he's confusing "sip server" and "stun server". But that doesn't explain why he thinks it works with Vovida's code base. This would be a good opportunity to review how closely our responses mirror Vovida for legacy requests.  It would not surprise me if there is stun client code in the wild that expects attributes in a certain order and/or is hardcoded to expect a response formatted in a certain way.  Or perhaps there is an auth issue?  Consider contacting fritzbox after the holidays.
 
@@ -28,6 +28,7 @@ Message-integrity attribute. RFC 3489 says something about padding the message f
 
 Man page.  At some point, to make this package complete, we're going to have to write a man page.  A good suggestion on stackoverflow is to use pandoc.  http://stackoverflow.com/questions/7228461/man-page-editor-for-text-screen
 
+Fix csocketaddress::applyxormap to not assume the transaction Id starts with the magic cookie.  This is so we can send XOR-mapped-address to legacy clients. Consistent with vovida.
 
 
 RFC 5780 has a bug?
