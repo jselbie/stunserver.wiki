@@ -26,6 +26,9 @@ Other attributes that suffer from the four byte alignment inconsistency: UNKNOWN
 
 Message-integrity attribute. RFC 3489 says something about padding the message fed to the algorithm to be a multiple of 64 bytes. I don't recall coding anything for this. Probably because it wasn't defined for RFC 5389.  Yet another issue to resolve between RFC 3489 and 5389. Might be ok to just say, "auth is not supported for legacy clients".
 
+Man page.  At some point, to make this package complete, we're going to have to write a man page.  A good suggestion on stackoverflow is to use pandoc.  http://stackoverflow.com/questions/7228461/man-page-editor-for-text-screen
+
+
 
 RFC 5780 has a bug?
 ----------------------------
