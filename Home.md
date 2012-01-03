@@ -10,3 +10,5 @@ Welcome to the stunserver wiki!
 
 [RFC 5780](http://www.ietf.org/rfc/rfc5780.txt)
 
+[dev links](wiki/dev-links)
+
