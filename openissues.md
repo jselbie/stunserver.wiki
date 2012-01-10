@@ -1,34 +1,32 @@
 For version 1.1
 ----------------
-Add compile-time assert commonincludes.h if BOOST_ASSERT is not defined.  (Evidently there are older versions of Boost that don't define BOOST_ASSERT?)
+Add compile-time assert commonincludes.h if BOOST_ASSERT is not defined.  (Evidently there are older versions of Boost that don't define BOOST_ASSERT?).  DECISION - CUT.  Just require the right version of BOOST until more evidence that this is a problem
 
-Either ship xxd source code or convert the resource compile step to be a perl script.  (Who does't have perl installed?)
+Either ship xxd source code or convert the resource compile step to be a perl script.  (Who does't have perl installed?).  DECISION - COMPLETED.
 
-We never added "unknown attribute" detection, even though we wrote code to handle sending the response back.  Not a terrible bug, but something to think about fixing.
+We never added "unknown attribute" detection, even though we wrote code to handle sending the response back.  Not a terrible bug, but something to think about fixing.  DECISION - PENDING (LEANING TO PUNT)
 
-If the client request is detected by the server as "legacy rfc 3489" (i.e. magic cookie is not present), we send back the legacy CHANGED-ADDRESS (0x0005) attribute instead of OTHER-ADDRESS (0x802c).  But why do we not do the equivalent for SOURCE-ADDRESS (0x0004) and RESPONSE-ORIGIN (0x802b)?  Consider adding this for better legacy interop.
+If the client request is detected by the server as "legacy rfc 3489" (i.e. magic cookie is not present), we send back the legacy CHANGED-ADDRESS (0x0005) attribute instead of OTHER-ADDRESS (0x802c).  But why do we not do the equivalent for SOURCE-ADDRESS (0x0004) and RESPONSE-ORIGIN (0x802b)?  Consider adding this for better legacy interop.  DECISION - COMPLETED (see next item below)
 
-For legacy requests, we need to always send back XOR-MAPPED-ADDRESS in addition to plan MAPPED-ADDRESS, even for legacy requests (consistent with Vovida).
+For legacy requests, we need to always send back XOR-MAPPED-ADDRESS in addition to plan MAPPED-ADDRESS, even for legacy requests (consistent with Vovida). DECISION - COMPLETED
 
-Optional-understanding attributes (0x80??) attributes should always follows after the required-understand attributes.  ACTUALLY NO! Fingerprint and Message Integrity always come last. I think we got a solution to mirror Vovida behavior.
+Optional-understanding attributes (0x80??) attributes should always follows after the required-understand attributes.  ACTUALLY NO! Fingerprint and Message Integrity always come last. I think we got a solution to mirror Vovida behavior.  DECISION - COMPLETE (integrity and fingerprint still come last)
 
-Seems like a similar handling could be done for legacy "response-address" and the newer "response-port". We could attempt to honor "response-address", by mapping it to anH equivalent "response-port" (but ignore the IP address part of the request)
+Seems like a similar handling could be done for legacy "response-address" and the newer "response-port". We could attempt to honor "response-address", by mapping it to an equivalent "response-port" (but ignore the IP address part of the request) DECISION - PENDING (leaning yes)
 
-Got a very ambiguous report from a user that he couldn't get his "sip device" (frizbox) to "log in and register" with the stunserver code base.  But when he switched to Vovida, it works. I am deeply confused because he has been very limited in providing details. I suspect he's confusing "sip server" and "stun server". But that doesn't explain why he thinks it works with Vovida's code base. This would be a good opportunity to review how closely our responses mirror Vovida for legacy requests.  It would not surprise me if there is stun client code in the wild that expects attributes in a certain order and/or is hardcoded to expect a response formatted in a certain way.  Or perhaps there is an auth issue?  Consider contacting fritzbox after the holidays.
+Got a very ambiguous report from a user that he couldn't get his "sip device" (frizbox) to "log in and register" with the stunserver code base.  But when he switched to Vovida, it works. I am deeply confused because he has been very limited in providing details. I suspect he's confusing "sip server" and "stun server". But that doesn't explain why he thinks it works with Vovida's code base. This would be a good opportunity to review how closely our responses mirror Vovida for legacy requests.  It would not surprise me if there is stun client code in the wild that expects attributes in a certain order and/or is hardcoded to expect a response formatted in a certain way.  Or perhaps there is an auth issue?  Consider contacting fritzbox after the holidays. DECISION - CURRENTLY WAITING TO HEAR BACK FROM FRITZBOX (LEANING TO PUNT)
 
-Now that ITransport thing has been removed, does it make sense for CStunServer to be a refcounted object with a mandatory factory?  (Perhaps so...)
+Now that ITransport thing has been removed, does it make sense for CStunServer to be a refcounted object with a mandatory factory?  (Perhaps so...)  DECISION - NO CHANGE.
 
-RFC 3489 defines all attributes as multiples of 4-bytes. For attributes such as "error-code" that can contain a variable length text string, it explicitly states padding in the attribute string (with spaces) and the attribute length header is always a multiple of 4. But RFC 5389 suggests that attributes not on byte-boundaries are padded, but the attribute header is not adjusted.  This creates a compatibility problem with responses such as "error-code".  stunserver is sending back back padding without adjusting the attribute length header. This is compliant with 5389, but not compliant with 3489.  Fix this such that error-code and attributes with strings send back padded values and length header is always multiple of 4. Ughh....
-
-... this means CStunMessageBuilder::AddAttribute and AddStringAttribute are going to have to be legacy aware.  How do we fix this for "nonce", "username, and "realm" attributes?  We need to consult RFC 3489 for how to handle this.  Some auth types are specific to 5389 and might not matter.
+RFC 3489 defines all attributes as multiples of 4-bytes. For attributes such as "error-code" that can contain a variable length text string, it explicitly states padding in the attribute string (with spaces) and the attribute length header is always a multiple of 4. But RFC 5389 suggests that attributes not on byte-boundaries are padded, but the attribute header is not adjusted.  This creates a compatibility problem with responses such as "error-code".  stunserver is sending back back padding without adjusting the attribute length header. This is compliant with 5389, but not compliant with 3489.  Fix this such that error-code and attributes with strings send back padded values and length header is always multiple of 4. Ughh.... ... this means CStunMessageBuilder::AddAttribute and AddStringAttribute are going to have to be legacy aware.  How do we fix this for "nonce", "username, and "realm" attributes?  We need to consult RFC 3489 for how to handle this.  Some auth types are specific to 5389 and might not matter. DECISION - YES,  ******* MUST FIX FOR ERROR-CODE and STRING ATTRIBUTES.  REVIEW CURRENT CODE. CONSIDER HAVING CStunMessageBuilder have a "legacy mode" so that the flag doesn't get passed in for every method.******
 
 Other attributes that suffer from the four byte alignment inconsistency: UNKNOWN-ATTRIBUTES and RESPONSE-PORT. For Unknown-attributes, RFC 3489 says to repeat one attribute in the list.  RESPONSE-PORT did not exist in RFC 3489.
 
-Message-integrity attribute. RFC 3489 says something about padding the message fed to the algorithm to be a multiple of 64 bytes. I don't recall coding anything for this. Probably because it wasn't defined for RFC 5389.  Yet another issue to resolve between RFC 3489 and 5389. Might be ok to just say, "auth is not supported for legacy clients".
+Message-integrity attribute. RFC 3489 says something about padding the message fed to the algorithm to be a multiple of 64 bytes. I don't recall coding anything for this. Probably because it wasn't defined for RFC 5389.  Yet another issue to resolve between RFC 3489 and 5389. Might be ok to just say, "auth is not supported for legacy clients". DECISION - AUTH IS NOT SUPPORTED FOR LEGACY CLEINTS, BUT THE LEGACY PASSWORD FIELD IS.
 
-Man page.  At some point, to make this package complete, we're going to have to write a man page.  A good suggestion on stackoverflow is to use pandoc.  http://stackoverflow.com/questions/7228461/man-page-editor-for-text-screen
+Man page.  At some point, to make this package complete, we're going to have to write a man page.  A good suggestion on stackoverflow is to use pandoc.  http://stackoverflow.com/questions/7228461/man-page-editor-for-text-screen. DECISION - MUST FIX.
 
-Fix csocketaddress::applyxormap to not assume the transaction Id starts with the magic cookie.  This is so we can send XOR-mapped-address to legacy clients. Consistent with vovida.
+Fix csocketaddress::applyxormap to not assume the transaction Id starts with the magic cookie.  This is so we can send XOR-mapped-address to legacy clients. Consistent with vovida. DECISION - COMPLETED
 
 
 RFC 5780 has a bug?
