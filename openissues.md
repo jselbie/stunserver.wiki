@@ -1,10 +1,39 @@
-For version 1.1
-----------------
-Add compile-time assert commonincludes.h if BOOST_ASSERT is not defined.  (Evidently there are older versions of Boost that don't define BOOST_ASSERT?).  DECISION - CUT.  Just require the right version of BOOST until more evidence that this is a problem
+Windows porting work:
+----------------------------------
+Create a "pal" directory for seperating out Unix/Windows code
+cmdlineparser.cpp - needs a getopt/getopt_long replacement
+getconsolewidth.cpp, getmilisecondcounter - move to a new PAL directory structure
+refcountedobject.cpp - move the "AtomicIncrement" and "AtomicDecrement" stuff to PAL
+MD5/SHA1/HMAC - need either a common solution, or split into PAL. Need to figure out HMAC-SHA1 on windows
+Threads - abstraction between pthreads and Windows threads.  Likely only need to support "create" and "join" operations.
+networkutils - almost all of it.  recvfromex, polling, adapter/ip enumeration
 
+signals (aka the "exit now listener") - only needed for ctrl-c and SIGHUP stoppage.  Need to get the threading on this right as well.
+
+winsock requires initialization. As so does crypto calls on windows.
+run-as-service mode
+UI interface for configuration
+setup package
+
+
+For version 1.2
+----------------
+Some versions of GNU compiler will not abort with an error if the #include references inside "commonincludes.h" do not resolve.  Usual symptom is when Boost is not properly installed or specified in the Makefile. The result is that commonincludes.gch still builds, but doesn't include <boost/assert.hpp>. Subsequent compile of "cmdlineparser" claims that BOOST_ASSERT is not defined.
+
+Seems like a similar handling could be done for legacy "response-address" and the newer "response-port". We could attempt to honor "response-address", by mapping it to an equivalent "response-port" (but ignore the IP address part of the request) DECISION - PUNTED for 1.1
+
+Revalidate that all the padding stuff works for CStunMessageBuilder in regards to string attributes. I think we fixed all this in 1.1.
+
+Documentation. "info" page in addition to MAN page?  Installer stuff for Unix?  "make install" ?
+Autotools support?
+
+
+
+Old version 1.1 stuff
+----------------------
 Either ship xxd source code or convert the resource compile step to be a perl script.  (Who does't have perl installed?).  DECISION - COMPLETED.
 
-We never added "unknown attribute" detection, even though we wrote code to handle sending the response back.  Not a terrible bug, but something to think about fixing.  DECISION - PENDING (LEANING TO PUNT)
+We never added "unknown attribute" detection, even though we wrote code to handle sending the response back.  Not a terrible bug, but something to think about fixing.  DECISION - PUNT
 
 If the client request is detected by the server as "legacy rfc 3489" (i.e. magic cookie is not present), we send back the legacy CHANGED-ADDRESS (0x0005) attribute instead of OTHER-ADDRESS (0x802c).  But why do we not do the equivalent for SOURCE-ADDRESS (0x0004) and RESPONSE-ORIGIN (0x802b)?  Consider adding this for better legacy interop.  DECISION - COMPLETED (see next item below)
 
@@ -12,9 +41,7 @@ For legacy requests, we need to always send back XOR-MAPPED-ADDRESS in addition 
 
 Optional-understanding attributes (0x80??) attributes should always follows after the required-understand attributes.  ACTUALLY NO! Fingerprint and Message Integrity always come last. I think we got a solution to mirror Vovida behavior.  DECISION - COMPLETE (integrity and fingerprint still come last)
 
-Seems like a similar handling could be done for legacy "response-address" and the newer "response-port". We could attempt to honor "response-address", by mapping it to an equivalent "response-port" (but ignore the IP address part of the request) DECISION - PENDING (leaning yes)
-
-Got a very ambiguous report from a user that he couldn't get his "sip device" (frizbox) to "log in and register" with the stunserver code base.  But when he switched to Vovida, it works. I am deeply confused because he has been very limited in providing details. I suspect he's confusing "sip server" and "stun server". But that doesn't explain why he thinks it works with Vovida's code base. This would be a good opportunity to review how closely our responses mirror Vovida for legacy requests.  It would not surprise me if there is stun client code in the wild that expects attributes in a certain order and/or is hardcoded to expect a response formatted in a certain way.  Or perhaps there is an auth issue?  Consider contacting fritzbox after the holidays. DECISION - CURRENTLY WAITING TO HEAR BACK FROM FRITZBOX (LEANING TO PUNT)
+Got a very ambiguous report from a user that he couldn't get his "sip device" (frizbox) to "log in and register" with the stunserver code base.  But when he switched to Vovida, it works. I am deeply confused because he has been very limited in providing details. I suspect he's confusing "sip server" and "stun server". But that doesn't explain why he thinks it works with Vovida's code base. This would be a good opportunity to review how closely our responses mirror Vovida for legacy requests.  It would not surprise me if there is stun client code in the wild that expects attributes in a certain order and/or is hardcoded to expect a response formatted in a certain way.  Or perhaps there is an auth issue?  Consider contacting fritzbox after the holidays. DECISION - CURRENTLY WAITING TO HEAR BACK FROM FRITZBOX.  Update: Fritzbox suggested the user get the log files from his fritzbox.  User has been uncooperative.  PUNT.
 
 Now that ITransport thing has been removed, does it make sense for CStunServer to be a refcounted object with a mandatory factory?  (Perhaps so...)  DECISION - NO CHANGE.
 
