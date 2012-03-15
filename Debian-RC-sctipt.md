@@ -3,7 +3,6 @@ I just wrote a small RC startup script for STUNT-MAN, works in Debian, should wo
 
 Thanks to the author of STUNT-MAN for for sharing his knowledge with the community!.
 Cheers from Cartagena-Colombia (not ColUmbia) :-)
-#####################################
 
 
 #!/bin/sh
