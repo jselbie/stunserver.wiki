@@ -1,5 +1,5 @@
  I just wrote a small RC startup script for STUNT-MAN, works in Debian, should work elsewhere
- ...  taught this would be  useful to someone.
+ ...  thought this would be  useful to someone.
 
  Thanks to the author of STUNT-MAN for for sharing his knowledge with the community!.
  Cheers from Cartagena-Colombia (not ColUmbia) :-) .. pguillem
