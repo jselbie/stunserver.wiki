@@ -39,6 +39,9 @@
  #Get our working IP addresses from the interface names
  IPBIND1=$(ifconfig $ADAPTER1 | awk '/inet addr/ {split ($2,A,":"); print A[2]}')
  IPBIND2=$(ifconfig $ADAPTER2 | awk '/inet addr/ {split ($2,A,":"); print A[2]}')
+
+# You can also pass $ADAPTER1 and $ADAPTER2 as values for --primaryinterface and --altinterface
+# The stunserver program will convert adapter names to ip addresses
  
  
  test -x "$STUN_HOME/$STUN_PROG" || exit 5
