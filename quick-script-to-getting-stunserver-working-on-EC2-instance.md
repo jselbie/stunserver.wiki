@@ -20,7 +20,9 @@ Following steps work for Ubuntu server on EC2
 > ./stuntestclient (confirm all pass)
 
 > sudo cp stunclient /usr/bin/stunclient
+>
 > sudo cp stunserver /usr/bin/stunserver
+>
 
 edit /etc/rc.local to launch /usr/bin/stunserver&
 
