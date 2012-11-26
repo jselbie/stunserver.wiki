@@ -15,6 +15,7 @@ Following steps work for Ubuntu server on EC2
 > git clone https://github.com/jselbie/stunserver
 
 > cd stunserver
+>
 > make
 
 > ./stuntestclient (confirm all pass)
