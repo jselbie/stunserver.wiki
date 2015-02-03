@@ -10,9 +10,9 @@ My general notes on how to do this:
 
 5. Now configure the second IP address properly.  Edit /etc/network/interfaces file.  At the bottom of this file add the following:
 
-    iface eth0:1 inet static
-    address 10.0.0.21
-    netmask 255.255.255.0
+iface eth0:1 inet static
+address 10.0.0.21
+netmask 255.255.255.0
 
 6. Then run "sudo ifup eth0:1"
 
