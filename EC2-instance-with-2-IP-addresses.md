@@ -9,6 +9,7 @@ My general notes on how to do this:
 4. Launch instance.  Associate a public IP instance with the primary address specified in step 3 for this instance.
 
 5. Now configure the second IP address properly.  Edit /etc/network/interfaces file.  At the bottom of this file add the following:
+
     iface eth0:1 inet static
     address 10.0.0.21
     netmask 255.255.255.0
