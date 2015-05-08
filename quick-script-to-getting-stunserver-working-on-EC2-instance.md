@@ -35,7 +35,7 @@ Now get the code compiled and running
 >
 > make
 
-> ./stuntestclient (confirm all pass)
+> ./stuntestcode (confirm all pass)
 
 > sudo cp stunclient /usr/bin/stunclient
 >
