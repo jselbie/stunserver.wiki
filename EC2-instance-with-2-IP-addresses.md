@@ -24,6 +24,8 @@ Log into this machine on it's primary IP with the elastic IP associated with it.
 
 While logged into this instance, etc /etc/network/interfaces file.  At the bottom of this file add the following:
 
+    auto eth0:1
+
     iface eth0:1 inet static
 
     address 10.0.0.21
