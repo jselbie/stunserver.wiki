@@ -10,7 +10,7 @@ stun.voipbuster.com
 
 stun.xten.com
 
-stun.sipgate.net (port 3478/3479 as well as 10000/10001)
+stun.sipgate.net
 
 numb.viagenie.ca
 
